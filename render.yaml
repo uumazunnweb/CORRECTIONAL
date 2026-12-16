@@ -9,7 +9,7 @@ services:
   - type: web
     name: custodial-centre-ms
     runtime: node
-    plan: starter
+    plan: free   # use 'starter' + the disk below if you can pay; then DATABASE_URL is optional
     buildCommand: npm install
     startCommand: npm start
     healthCheckPath: /health
@@ -21,9 +21,9 @@ services:
       - key: SESSION_SECRET
         generateValue: true
       - key: DATA_DIR
-        value: /var/data
+        value: /tmp/data
       - key: UPLOADS_DIR
-        value: /var/data/uploads
+        value: /tmp/uploads
       - key: FRONTEND_URL
         value: https://www.YOUR-WHOGOHOST-DOMAIN.com
       - key: ORG_CODE
@@ -32,7 +32,7 @@ services:
         sync: false
       - key: GM_PASSWORD
         sync: false
-    disk:
-      name: custodial-data
-      mountPath: /var/data
-      sizeGB: 1
+      - key: DATABASE_URL
+        sync: false
+      - key: DB_SSL
+        value: "true"
