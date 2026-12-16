@@ -21,7 +21,10 @@ function boot() { const core = require('./01-core-server.js'); const PORT = proc
 if (!process.env.DATABASE_URL) { console.log('[PERSIST] DATABASE_URL not set — running with local files only.'); boot(); return; }
 
 const { Pool } = require('pg');
-const pool = new Pool({ connectionString: process.env.DATABASE_URL, ssl: process.env.DB_SSL === 'false' ? undefined : { rejectUnauthorized: false }, max: 2, connectionTimeoutMillis: 15000 });
+// Remove ?sslmode=... from the URL: pg would then verify the certificate strictly and Aiven's CA would be rejected
+// ("self-signed certificate in certificate chain"). We set SSL ourselves below.
+function cleanUrl(u) { try { const x = new URL(u); ['sslmode', 'uselibpqcompat', 'sslrootcert', 'ssl'].forEach(k => x.searchParams.delete(k)); return x.toString(); } catch { return u; } }
+const pool = new Pool({ connectionString: cleanUrl(process.env.DATABASE_URL), ssl: process.env.DB_SSL === 'false' ? undefined : { rejectUnauthorized: false }, max: 2, connectionTimeoutMillis: 15000 });
 const log = (...a) => console.log('[PERSIST]', ...a);
 
 async function ensureTables() {
