@@ -1,0 +1,21 @@
+{
+  "name": "custodial-centre-management-system",
+  "version": "1.0.0",
+  "description": "Custodial Centre Management System — inmates, cell blocks, case & sentence, visitors, transfers, release and rehabilitation",
+  "main": "01-core-server.js",
+  "scripts": {
+    "start": "node 01-core-server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "better-sqlite3": "^11.10.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "express-session": "^1.18.1",
+    "multer": "^2.0.2",
+    "qrcode": "^1.5.4"
+  },
+  "engines": {
+    "node": "22.x"
+  }
+}

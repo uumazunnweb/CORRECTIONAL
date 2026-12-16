@@ -1,0 +1,38 @@
+# ============================================================================
+# CUSTODIAL CENTRE MANAGEMENT SYSTEM — Render.com blueprint (BACKEND)
+# A persistent Disk is REQUIRED (the database and uploaded files live on it).
+# Render disks need a paid instance type (starter or higher) — on the free
+# plan all data is erased on every deploy/restart.
+# Values marked sync:false are typed by you in the Render dashboard (never in code).
+# ============================================================================
+services:
+  - type: web
+    name: custodial-centre-ms
+    runtime: node
+    plan: starter
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: NODE_ENV
+        value: production
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: DATA_DIR
+        value: /var/data
+      - key: UPLOADS_DIR
+        value: /var/data/uploads
+      - key: FRONTEND_URL
+        value: https://www.YOUR-WHOGOHOST-DOMAIN.com
+      - key: ORG_CODE
+        value: CMD
+      - key: GM_EMAIL
+        sync: false
+      - key: GM_PASSWORD
+        sync: false
+    disk:
+      name: custodial-data
+      mountPath: /var/data
+      sizeGB: 1
